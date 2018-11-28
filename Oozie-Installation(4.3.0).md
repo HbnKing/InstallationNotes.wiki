@@ -161,6 +161,20 @@ oozie-4.3.0/conf   oozie-site.xml
 ```
 
 
+5）启动前的初始化
+a. 打war包  
+bin/oozie-setup.sh prepare-war
+
+b. 初始化数据库
+bin/ooziedb.sh create -sqlfile oozie.sql -run
+
+
+c. 修改oozie-4.2.0/oozie-server/conf/server.xml文件，注释掉下面的记录
+<!--<Listener className="org.apache.catalina.mbeans.ServerLifecycleListener" />-->
+
+d. 上传jar包
+bin/oozie-setup.sh sharelib create -fs hdfs://node1:8020 
+
 
 
 
