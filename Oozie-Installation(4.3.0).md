@@ -161,6 +161,95 @@ oozie-4.3.0/conf   oozie-site.xml
 ```
 
 
+修改pom.xml 文件   
+注意将文件里的java version相关的东西修改为当前版本（默认的是1.7）
+
+执行 编译 
+相关参数参考 [links](http://oozie.apache.org/docs/4.3.0/ENG_Building.html#Build_Options_Reference)
+```
+cd oozie-4.3.0
+ bin/mkdistro.sh  -Puber -Phadoop-2 -Dhadoop.version=2.7.7 -Dhadoop.auth.version=2.7.7 -Ddistcp.version=2.7.7 -Dsqoop.version=1.4.6 -Dhive.version=2.3.3 -DskipTests
+```
+这里需要修改hadoop版本 如果有其他组件 也需要修改 hive版本 hbase 版本  
+这个有个问题 测试用例并没有跳过 ，无奈 删除了了src/test/下的部分文件
+全程大约  20分钟
+之后执行成功
+```
+[INFO] 
+[INFO] Apache Oozie Main .................................. SUCCESS [  0.572 s]
+[INFO] Apache Oozie Hadoop Utils hadoop-2-4.3.0 ........... SUCCESS [  1.029 s]
+[INFO] Apache Oozie Hadoop Distcp hadoop-2-4.3.0 .......... SUCCESS [  0.056 s]
+[INFO] Apache Oozie Hadoop Auth hadoop-2-4.3.0 Test ....... SUCCESS [  0.165 s]
+[INFO] Apache Oozie Hadoop Libs ........................... SUCCESS [  0.007 s]
+[INFO] Apache Oozie Client ................................ SUCCESS [  5.435 s]
+[INFO] Apache Oozie Share Lib Oozie ....................... SUCCESS [  1.040 s]
+[INFO] Apache Oozie Share Lib HCatalog .................... SUCCESS [  4.498 s]
+[INFO] Apache Oozie Share Lib Distcp ...................... SUCCESS [  0.342 s]
+[INFO] Apache Oozie Core .................................. SUCCESS [ 22.271 s]
+[INFO] Apache Oozie Share Lib Streaming ................... SUCCESS [  3.533 s]
+[INFO] Apache Oozie Share Lib Pig ......................... SUCCESS [  5.347 s]
+[INFO] Apache Oozie Share Lib Hive ........................ SUCCESS [  5.261 s]
+[INFO] Apache Oozie Share Lib Hive 2 ...................... SUCCESS [  3.339 s]
+[INFO] Apache Oozie Share Lib Sqoop ....................... SUCCESS [  1.110 s]
+[INFO] Apache Oozie Examples .............................. SUCCESS [  2.508 s]
+[INFO] Apache Oozie Share Lib Spark ....................... SUCCESS [  3.481 s]
+[INFO] Apache Oozie Share Lib ............................. SUCCESS [ 17.742 s]
+[INFO] Apache Oozie Docs .................................. SUCCESS [ 19.937 s]
+[INFO] Apache Oozie WebApp ................................ SUCCESS [01:42 min]
+[INFO] Apache Oozie Tools ................................. SUCCESS [  2.297 s]
+[INFO] Apache Oozie MiniOozie ............................. SUCCESS [  2.206 s]
+[INFO] Apache Oozie Distro ................................ SUCCESS [01:32 min]
+[INFO] Apache Oozie ZooKeeper Security Tests .............. SUCCESS [ 18.104 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time: 05:16 min
+[INFO] Finished at: 2018-11-28T01:26:42-05:00
+[INFO] Final Memory: 747M/1463M
+[INFO] ------------------------------------------------------------------------
+
+Oozie distro created, DATE[2018.11.28-06:21:25GMT] VC-REV[unavailable], available at [/home/software/oozie-4.3.0/distro/target]
+``` 
+
+文件已经生成 
+```
+[root@wh target]# pwd
+/home/software/oozie-4.3.0/distro/target
+[root@wh target]# ls
+antrun       classes         maven-shared-archive-resources  oozie-4.3.0-distro.tar.gz  test-classes
+archive-tmp  maven-archiver  oozie-4.3.0-distro              oozie-distro-4.3.0.jar     tomcat
+[root@wh target]# 
+```
+配置环境变量
+
+修改oozie 的配置文件  
+
+
+在 $OOZIE_HOME/conf 下  oozie-site.xml 文件中  。
+增加配置 
+
+
+
+
+创建oozie 数据库
+`create database oozie;`  
+
+在oozie-4.3.0（安装目录）目录下，新建文件夹libext，cd到$HADOOP_HOME/ 下，执行如下命令，把jar包全都copy到该目录下  
+find -name *.jar |xargs  -t -i cp {} /home/software/oozie/oozie-4.3.0/libext/
+注意：需要将libext中的hsqldb-2.0.0.jar删掉，否则会引起jar包冲突  
+```
+[root@wh libext]# ls | grep hsqldb-2.0.0.jar
+hsqldb-2.0.0.jar
+[root@wh libext]# rm hsqldb-2.0.0.jar 
+rm: remove regular file ‘hsqldb-2.0.0.jar’? y
+```
+将下载好的ext-2.2.zip和mysql驱动包也放到libext目录下  
+  
+
+
+
+
+
 5）启动前的初始化
 a. 打war包  
 bin/oozie-setup.sh prepare-war
