@@ -1,12 +1,3 @@
-之前写过，Linux下安装SQL Server 2016的文章如下：
-
-准备篇：Linux下安装SQL Server 2016（准备篇）
-
-安装篇：Linux下安装SQL Server 2016（安装篇）
-
-连接篇：Linux下安装SQL Server 2016（连接篇）
-
-
 
 2017年10月，发布了SQL Server 2017，下面会写如何在Linux下安装SQL Server 2017，总体过程类似，但有些地方有所不同。
 
@@ -147,4 +138,4 @@ success
 [root@localhost ~]# firewall-cmd --reload
 success
 
-这样就按装成功了
+这样就安装成功了
