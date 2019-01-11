@@ -7,10 +7,6 @@ SQL SERVER 2017可以在多种Linux上安装，这里主要讲在CentOS上的安
 
 顺便说一句，CentOS做的越来越棒了，必须给个赞。
 
-安装篇：Linux下安装SQL Server 2017（安装篇）
-
-连接篇：Linux下安装SQL Server 2017（连接篇）
-
 安装过程
 
 整个安装过程非常简单。
