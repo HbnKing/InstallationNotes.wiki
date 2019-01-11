@@ -29,7 +29,7 @@ yum install -y mssql-server
 
 /opt/mssql/bin/mssql-conf setup
 根据提示：
-
+```
 第1，选择版本，这里选择输入 1，就是评估版。
 
 第2，接受条款。
@@ -39,10 +39,11 @@ yum install -y mssql-server
 第4，输入SA的密码，密码要求是至少8位，包含数字、大小写字母、符号的，强安全性。
 
 第5步，配置程序会创建mssql-server服务，设置开机自启动。
-
+```
 
 [root@localhost ~]# /opt/mssql/bin/mssql-conf setup
 选择 SQL Server 的一个版本:
+```
   1) Evaluation (免费，无生产许可，180 天限制)
   2) Developer (免费，无生产许可)
   3) Express (免费)
@@ -51,7 +52,7 @@ yum install -y mssql-server
   6) Enterprise (付费版)
   7) Enterprise Core (付费版)
   8) 我通过零售渠道购买了许可证并具有要输入的产品密钥。
-
+```
 可在以下位置找到有关版本的详细信息:
 https://go.microsoft.com/fwlink/?LinkId=852748&clcid=0x804
 
@@ -68,6 +69,7 @@ https://go.microsoft.com/fwlink/?LinkId=855864&clcid=0x804
 可以从以下位置查看隐私声明:
 https://go.microsoft.com/fwlink/?LinkId=853010&clcid=0x804
 
+```
 接受此许可条款吗? [Yes/No]:Yes
 
 
@@ -84,12 +86,15 @@ https://go.microsoft.com/fwlink/?LinkId=853010&clcid=0x804
 (10) 中文 – 简体
 (11) 中文 （繁体）
 输入选项 1-11:10
+```
+```
 输入 SQL Server 系统管理员密码: 
 指定的密码不符合 SQL Server 密码策略要求，因为它不够复杂。
         密码必须至少包含 8 个字符，并包含以下四种字符集中的任意三种: 大写字母、小写字母、数字和符号。
 输入 SQL Server 系统管理员密码: 
 确认 SQL Server 系统管理员密码: 
 正在配置 SQL Server...
+```
 
 Created symlink from /etc/systemd/system/multi-user.target.wants/mssql-server.service to /usr/lib/systemd/system/mssql-server.service.
 安装程序已成功完成。SQL Server 正在启动。
@@ -97,7 +102,7 @@ Created symlink from /etc/systemd/system/multi-user.target.wants/mssql-server.se
 
 从命令的输出看，msql-server服务成功启动，主进程sqlservr，进程号3601
 
-
+```
 [root@localhost ~]# systemctl status mssql-server
 ● mssql-server.service - Microsoft SQL Server Database Engine
    Loaded: loaded (/usr/lib/systemd/system/mssql-server.service; enabled; vendor preset: disabled)
@@ -119,21 +124,24 @@ Created symlink from /etc/systemd/system/multi-user.target.wants/mssql-server.se
 1月 29 13:40:09 localhost sqlservr[3601]: 2018-01-29 13:40:09.61 spid52    ....
 1月 29 13:40:09 localhost sqlservr[3601]: 2018-01-29 13:40:09.73 spid52    ....
 Hint: Some lines were ellipsized, use -l to show in full.
+
+```
 通过其他命令验证一次，确实启动成功了：
 
-
+```
 [root@localhost ~]# ps -ef | grep mssql
 mssql     3601     1  0 13:34 ?        00:00:00 /opt/mssql/bin/sqlservr
 mssql     3631  3601  4 13:34 ?        00:00:23 /opt/mssql/bin/sqlservr
 root      4113  3045  0 13:43 pts/0    00:00:00 grep --color=auto mssql
+```
 （5）如果要从远程连接SQL Server，那么打开防火墙上的SQL Server端口，默认端口是1433
 
-
+```
 [root@localhost ~]# firewall-cmd --zone=public --add-port=1433/tcp --permanent
 success
 [root@localhost ~]# firewall-cmd --reload
 success
-
+```
 这样就安装成功了  后面讲 如何连接 
 
 连接数据库
@@ -142,18 +150,18 @@ success
 （1）设置防火墙
 
 要连接数据库，首先要打开防火墙上1433端口，也就是,增加tcp端口1433到公共区域，并且永久生效。
-
+```
 [root@localhost Desktop]# firewall-cmd --zone=public --add-port=1433/tcp --permanent
 success
 [root@localhost Desktop]# firewall-cmd --reload
 success
-
+```
 （2）下载客户端工具的源、安装客户端工具
 
 可以参考这个文章：安装sql server的客户端工具
 
 也是非常简单的，先下载，然后安装。
-
+```
 [root@localhost Desktop]# curl https://packages.microsoft.com/config/rhel/7/prod.repo > /etc/yum.repos.d/msprod.repo
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
@@ -237,10 +245,10 @@ Dependency Installed:
   msodbcsql.x86_64 0:13.0.1.0-1                               unixODBC-utf16.x86_64 0:2.3.1-1                              
 
 Complete!
-
+```
 （3）连接sql sever
 这里用sqlcmd来连接sql server，下面是一些命令行参数。
-
+```
 [root@localhost Desktop]# sqlcmd
 Microsoft (R) SQL Server Command Line Tool
 Version 14.0.0001.246 Linux
@@ -270,11 +278,11 @@ usage: sqlcmd            [-U login id]          [-P password]
   [-X[1] disable commands, startup script, environment variables [and exit]]
   [-x disable variable substitution]
   [-? show syntax summary]
-
+```
 
 这里的-S是指定服务器名称，-U指定用户名，回车后会提示输入密码。
 接下来查询当前是哪个库、创建了一个叫test的库、创建了一个叫tb的表、查询tb表的记录数。
-
+```
 [root@localhost Desktop]# sqlcmd -S localhost -U sa
 Password: 
 
@@ -302,5 +310,5 @@ Changed database context to 'test'.
 
 (1 rows affected)
 1> 
-
+```
 
