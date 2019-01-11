@@ -248,6 +248,10 @@ Complete!
 ```
 （3）连接sql sever
 这里用sqlcmd来连接sql server，下面是一些命令行参数。
+必要时 创建软连接 
+
+[root@localhost ~]# ln -sfn /opt/mssql-tools/bin/sqlcmd  /usr/bin/sqlcmd
+
 ```
 [root@localhost Desktop]# sqlcmd
 Microsoft (R) SQL Server Command Line Tool
