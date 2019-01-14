@@ -316,3 +316,30 @@ Changed database context to 'test'.
 1> 
 ```
 
+
+创建 数据库 
+```
+1> show tables ;
+2> go
+Msg 2812, Level 16, State 62, Server h2, Line 1
+Could not find stored procedure 'show'.
+1> go
+1> select table_name();
+2> go
+Msg 195, Level 15, State 10, Server h2, Line 1
+'table_name' is not a recognized built-in function name.
+1> 
+1> 
+1> create table  sst
+2> (  
+3>   id int primary key,  
+4>   name  varchar(50),  
+5>   weight   int  
+6> )  
+7> go
+1> create table  sst
+2> ；
+3> go
+```
+
+
